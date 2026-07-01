@@ -224,22 +224,6 @@ print(classification_metrics(model, test_loader, device).format_report())
 
 ---
 
-## Citation
-
-If you use this code, please cite the paper:
-
-```bibtex
-@inproceedings{patchfft2026,
-  title     = {Dormant Trojan Detection with PatchFFT},
-  booktitle = {IEEE International Symposium on On-Line Testing and Robust System Design (IOLTS)},
-  year      = {2026}
-}
-```
-
-Please also cite the underlying IEEE DataPort dataset.
-
----
-
 ## License
 
 Released under the [MIT License](LICENSE).
