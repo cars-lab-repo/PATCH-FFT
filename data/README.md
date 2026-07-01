@@ -5,7 +5,7 @@ power/EM side-channel dataset from IEEE DataPort and place it here before
 training. Any such dataset works — the loader only cares about the folder
 layout below, not the specific dataset or configuration names.
 
-- IEEE DataPort: https://ieee-dataport.org/ (search "hardware Trojan power/EM side-channel")
+- IEEE DataPort: https://ieee-dataport.org/open-access/hardware-trojan-power-em-side-channel-dataset
 
 ## Expected layout
 

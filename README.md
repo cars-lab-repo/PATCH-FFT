@@ -83,7 +83,7 @@ AES-T* variant works (e.g. `AES-T400_power_Temp25C`, `AES-T500_power_Temp25C`,
 folder contains a `TrojanEnabled/` and a `TrojanDisabled/` subfolder of
 single-column CSV traces.
 
-- <https://ieee-dataport.org/> (search for "hardware Trojan power/EM side-channel")
+- <https://ieee-dataport.org/open-access/hardware-trojan-power-em-side-channel-dataset>
 
 **Where to copy the files.** Create one folder per AES-T* variant under `data/`
 and unzip its traces into the two class subfolders:
