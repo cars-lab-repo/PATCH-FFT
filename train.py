@@ -1,12 +1,13 @@
 #!/usr/bin/env python
 """Train the PatchFFT dormant-Trojan detector.
 
-Example (paper configuration, ~89.9% test accuracy on the base split)::
+Example (paper configuration, ~89.9% test accuracy)::
 
-    python train.py --data_dir data/base --out checkpoints/patchfft_base.pt
+    python train.py --data_dir data/AES-T400_power_Temp25C --out checkpoints/patchfft.pt
 
-The same command reproduces the dormancy variants by pointing ``--data_dir`` at
-the corresponding folder, e.g. ``data/t400``, ``data/t800`` or ``data/t1600``.
+The same command works for any dataset laid out as ``TrojanEnabled/`` vs.
+``TrojanDisabled/`` CSV folders -- just point ``--data_dir`` at the folder you
+want (e.g. any AES-T* power/EM Trojan variant, or any other configuration).
 """
 
 from __future__ import annotations
@@ -33,7 +34,8 @@ def parse_args() -> argparse.Namespace:
     )
     # Data
     p.add_argument("--data_dir", type=str, default="data/base",
-                   help="Directory containing TrojanEnabled/ and TrojanDisabled/.")
+                   help="Directory containing TrojanEnabled/ and TrojanDisabled/ "
+                        "(any dataset with this layout works).")
     p.add_argument("--domain", choices=["freq", "time"], default="freq",
                    help="Input representation: rFFT log-magnitude (freq) or raw trace (time).")
     p.add_argument("--normalize", choices=["per_sample_zscore", "dataset_zscore", "none"],

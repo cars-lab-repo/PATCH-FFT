@@ -1,10 +1,11 @@
 # Dataset
 
-The traces are **not** included in this repository. Download them from the
-IEEE DataPort *Hardware Trojan Power/EM Side-Channel Dataset* and place them
-here before training.
+The traces are **not** included in this repository. Download a hardware-Trojan
+power/EM side-channel dataset from IEEE DataPort and place it here before
+training. Any such dataset works — the loader only cares about the folder
+layout below, not the specific dataset or configuration names.
 
-- Dataset: https://ieee-dataport.org/open-access/hardware-trojan-power-em-side-channel-dataset
+- IEEE DataPort: https://ieee-dataport.org/ (search "hardware Trojan power/EM side-channel")
 
 ## Expected layout
 
@@ -14,24 +15,27 @@ label 0):
 
 ```
 data/
-├── base/
-│   ├── TrojanEnabled/     Sample_0.csv, Sample_1.csv, ...
-│   └── TrojanDisabled/    Sample_0.csv, Sample_1.csv, ...
-├── t400/
-│   ├── TrojanEnabled/
-│   └── TrojanDisabled/
-├── t800/
-│   ├── TrojanEnabled/
-│   └── TrojanDisabled/
-└── t1600/
-    ├── TrojanEnabled/
-    └── TrojanDisabled/
+└── <any_config>/           # name it whatever you like
+    ├── TrojanEnabled/      Sample_0.csv, Sample_1.csv, ...
+    └── TrojanDisabled/     Sample_0.csv, Sample_1.csv, ...
 ```
 
-The `base`, `t400`, `t800` and `t1600` folders correspond to the different
-dormant-Trojan **trigger dwell configurations** evaluated in the paper (the
-number of dormant cycles before the trigger condition is reached). You only
-need the folder(s) for the configuration you want to reproduce.
+Create one folder per AES-T* variant you downloaded and unzip its traces into
+the two class subfolders. You can place any number of variants side by side, for
+example:
+
+```
+data/
+├── AES-T400_power_Temp25C/    { TrojanEnabled/, TrojanDisabled/ }
+├── AES-T500_power_Temp25C/    { TrojanEnabled/, TrojanDisabled/ }
+├── AES-T600_power_Temp25C/    { TrojanEnabled/, TrojanDisabled/ }
+└── ...                        # AES-T700, T800, T1000, ... T2000, etc.
+```
+
+The folder names are arbitrary — only the `TrojanEnabled/` and `TrojanDisabled/`
+subfolders matter, so you are free to use any dataset or naming scheme. You only
+need the folder(s) for the variant you want to run, and you pass the one you
+want with `--data_dir`.
 
 ## Notes
 

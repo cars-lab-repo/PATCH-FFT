@@ -50,7 +50,9 @@ def parse_args() -> argparse.Namespace:
     )
     p.add_argument("--ckpt", type=str, required=True, help="Trained checkpoint (.pt).")
     p.add_argument("--data_dir", type=str, default="data/base",
-                   help="Dataset dir (needed for test-set evaluation / --visualize).")
+                   help="Dataset dir with TrojanEnabled/ and TrojanDisabled/ "
+                        "(any dataset with this layout works; needed for "
+                        "test-set evaluation / --visualize).")
     p.add_argument("--batch_size", type=int, default=256)
     p.add_argument("--num_workers", type=int, default=2)
     p.add_argument("--trace", type=str, default=None,

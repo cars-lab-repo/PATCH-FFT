@@ -25,9 +25,10 @@ with just **two scripts**.
   test set.
 - **Interpretability.** `infer.py --visualize` produces an input-level
   frequency-saliency plot showing which spectral bins drive a prediction.
-- **Dormancy configurations.** The same scripts cover the `base`, `t400`,
-  `t800` and `t1600` trigger-dwell settings — just point `--data_dir` at the
-  right folder.
+- **Dataset-agnostic.** The scripts work with **any** trace dataset laid out as
+  `TrojanEnabled/` vs. `TrojanDisabled/` CSV folders — including every AES-T*
+  power/EM Trojan variant on IEEE DataPort. Just point `--data_dir` at the
+  folder you want.
 
 ---
 
@@ -75,33 +76,46 @@ For a CUDA build of PyTorch, use the official selector at
 
 ## Dataset
 
-The traces are **not** bundled with this repository. Download the
-*Hardware Trojan Power/EM Side-Channel Dataset* from IEEE DataPort and copy it
-into `data/` following the layout below:
+The traces are **not** bundled with this repository. Download the hardware-Trojan
+power/EM side-channel dataset from IEEE DataPort and copy it into `data/`. Every
+AES-T* variant works (e.g. `AES-T400_power_Temp25C`, `AES-T500_power_Temp25C`,
+… `AES-T2000_power_Temp25C`) — any dataset works as long as each configuration
+folder contains a `TrojanEnabled/` and a `TrojanDisabled/` subfolder of
+single-column CSV traces.
 
-- <https://ieee-dataport.org/open-access/hardware-trojan-power-em-side-channel-dataset>
+- <https://ieee-dataport.org/> (search for "hardware Trojan power/EM side-channel")
+
+**Where to copy the files.** Create one folder per AES-T* variant under `data/`
+and unzip its traces into the two class subfolders:
 
 ```
 data/
-├── base/
-│   ├── TrojanEnabled/     # label 1
-│   └── TrojanDisabled/    # label 0
-├── t400/  { TrojanEnabled/, TrojanDisabled/ }
-├── t800/  { TrojanEnabled/, TrojanDisabled/ }
-└── t1600/ { TrojanEnabled/, TrojanDisabled/ }
+├── AES-T400_power_Temp25C/
+│   ├── TrojanEnabled/       # label 1
+│   └── TrojanDisabled/      # label 0
+├── AES-T500_power_Temp25C/
+│   ├── TrojanEnabled/
+│   └── TrojanDisabled/
+└── ...                      # one folder per variant you downloaded
 ```
 
-Each CSV is a single-column power/EM trace (one sample per row). See
+Name the folders however you like — only the `TrojanEnabled/` and
+`TrojanDisabled/` subfolders matter. Keep as many variants side by side as you
+want; the scripts only ever read the one you pass to `--data_dir`. Each CSV is a
+single-column power/EM trace (one sample per row). See
 [`data/README.md`](data/README.md) for full details.
 
 ---
 
 ## Quick start
 
+Replace `AES-T400_power_Temp25C` below with whichever variant folder you
+downloaded.
+
 ### 1. Train
 
 ```bash
-python train.py --data_dir data/base --out checkpoints/patchfft_base.pt
+python train.py --data_dir data/AES-T400_power_Temp25C --out checkpoints/patchfft_AES-T400.pt
 ```
 
 The script prints per-epoch train/validation metrics, saves the best checkpoint
@@ -110,7 +124,7 @@ The script prints per-epoch train/validation metrics, saves the best checkpoint
 ### 2. Run inference
 
 ```bash
-python infer.py --ckpt checkpoints/patchfft_base.pt --data_dir data/base
+python infer.py --ckpt checkpoints/patchfft_AES-T400.pt --data_dir data/AES-T400_power_Temp25C
 ```
 
 This rebuilds the exact test split from the checkpoint and prints accuracy,
@@ -119,34 +133,35 @@ precision, recall, F1 and false-positive rate.
 Classify a **single trace**:
 
 ```bash
-python infer.py --ckpt checkpoints/patchfft_base.pt \
-    --trace data/base/TrojanEnabled/Sample_7.csv
+python infer.py --ckpt checkpoints/patchfft_AES-T400.pt \
+    --trace data/AES-T400_power_Temp25C/TrojanEnabled/Sample_7.csv
 ```
 
 Produce the **frequency-saliency** figure for one test sample:
 
 ```bash
-python infer.py --ckpt checkpoints/patchfft_base.pt --data_dir data/base \
+python infer.py --ckpt checkpoints/patchfft_AES-T400.pt --data_dir data/AES-T400_power_Temp25C \
     --visualize --sample_index 0 --save_fig saliency.png
 ```
 
 ---
 
-## Reproducing the dormancy configurations
+## Running multiple configurations
 
-Each trigger-dwell configuration uses identical hyper-parameters; only the data
-folder changes:
+Every configuration uses identical hyper-parameters; only the data folder
+changes. List whatever variant folders you downloaded — the loop is not tied to
+any particular set of names:
 
 ```bash
-for cfg in base t400 t800 t1600; do
+for cfg in AES-T400_power_Temp25C AES-T500_power_Temp25C AES-T600_power_Temp25C; do
     python train.py --data_dir data/$cfg --out checkpoints/patchfft_$cfg.pt
     python infer.py  --ckpt checkpoints/patchfft_$cfg.pt --data_dir data/$cfg
 done
 ```
 
 On the reference dataset and default split (`--seed 42`), the paper reports
-**≈ 89.9%** test accuracy for the `base` configuration. Run the commands above
-to reproduce every configuration end-to-end.
+**≈ 89.9%** test accuracy. Run the commands above to evaluate every variant
+end-to-end.
 
 > **Reproducibility note.** This repository uses a standard, fully-trained patch
 > projection layer. Retrained accuracy may therefore differ slightly from the
