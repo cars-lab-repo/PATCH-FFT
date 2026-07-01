@@ -1,0 +1,29 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Datasets (download separately - see data/README.md)
+data/**/TrojanEnabled/
+data/**/TrojanDisabled/
+*.csv
+
+# Trained checkpoints and generated figures
+checkpoints/
+*.pt
+*.pth
+*.png
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
