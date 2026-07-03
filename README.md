@@ -1,15 +1,10 @@
-# PatchFFT — Dormant Hardware Trojan Detection
+# PATCH-FFT: Dormant Hardware Trojan Detection
 
-A frequency-domain **patch Transformer** that detects **dormant** hardware
-Trojans from power / electromagnetic (EM) side-channel traces. Even when a
-Trojan is *not* actively triggered, the tiny extra circuitry it adds leaves a
-faint but consistent signature in the frequency spectrum of the device's power
-draw. PatchFFT learns that signature directly from the real-FFT log-magnitude
-spectrum of each trace.
+A frequency-domain **patch Transformer** that detects **dormant** hardware Trojans from power / electromagnetic (EM) side-channel traces. Even when a Trojan is *not* actively triggered, the tiny extra circuitry it adds leaves a faint but consistent signature in the frequency spectrum of the device's power draw. PATCH-FFT learns that signature directly from the real-FFT log-magnitude spectrum of each trace.
 
-This repository reproduces the model and experiments from the paper
-*Dormant Trojan Detection with PatchFFT* (IOLTS 2026). You train and evaluate
-with just **two scripts**.
+This repository reproduces the model and experiments from the related paper.
+
+[Hasala Senevirathne](https://github.com/hasalasri) & [Amin Rezaei](https://github.com/r3zaei) </br>
 
 ---
 
