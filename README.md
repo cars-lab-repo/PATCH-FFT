@@ -219,6 +219,23 @@ print(classification_metrics(model, test_loader, device).format_report())
 
 ---
 
+## Citation
+
+```
+@INPROCEEDINGS{PATCH-FFT,
+  author = {Senevirathne, Hasala and Rezaei, Amin},
+  booktitle={2026 IEEE 32nd International Symposium on On-Line Testing and Robust System Design (IOLTS)}, 
+  title={PATCH-FFT: Unmasking Dormant Hardware Trojans with Patch-Based Frequency-Domain Transformers}, 
+  year={2026},
+  volume={},
+  number={},
+  pages={1-5},
+  doi={}
+  }
+```
+
+---
+
 ## License
 
 Released under the [MIT License](LICENSE).
