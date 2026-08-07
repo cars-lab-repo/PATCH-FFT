@@ -230,7 +230,7 @@ print(classification_metrics(model, test_loader, device).format_report())
   volume={},
   number={},
   pages={1-5},
-  doi={}
+  doi={10.1109/IOLTS69666.2026.11633744}
   }
 ```
 
